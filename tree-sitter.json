@@ -1,0 +1,38 @@
+{
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
+  "grammars": [
+    {
+      "name": "norg",
+      "camelcase": "Norg",
+      "title": "Norg",
+      "scope": "source.norg",
+      "file-types": [
+        "norg,neorg"
+      ],
+      "injection-regex": "^norg$",
+      "class-name": "TreeSitterNorg"
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "MIT",
+    "description": "neorg parser",
+    "authors": [
+      {
+        "name": "fedepujol"
+      }
+    ],
+    "links": {
+      "repository": "https://github.com/fedepujol/tree-sitter-norg"
+    }
+  },
+  "bindings": {
+    "c": true,
+    "go": true,
+    "node": true,
+    "python": true,
+    "rust": true,
+    "swift": true,
+    "zig": false
+  }
+}
