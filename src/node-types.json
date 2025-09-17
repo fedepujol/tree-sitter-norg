@@ -1,26 +1,6 @@
 [
   {
-    "type": "end_definition",
-    "named": true,
-    "fields": {}
-  },
-  {
-    "type": "heading_definition",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": false,
-      "required": true,
-      "types": [
-        {
-          "type": "end_definition",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "source_file",
+    "type": "document",
     "named": true,
     "root": true,
     "fields": {},
@@ -30,6 +10,30 @@
       "types": [
         {
           "type": "heading_definition",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "end_definition",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "heading_definition",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "end_definition",
+          "named": true
+        },
+        {
+          "type": "heading_prefix",
           "named": true
         }
       ]
@@ -48,11 +52,15 @@
     "named": false
   },
   {
-    "type": "*",
+    "type": "/[^\n]/",
     "named": false
   },
   {
     "type": "/p{Zs}+/u",
     "named": false
+  },
+  {
+    "type": "heading_prefix",
+    "named": true
   }
 ]

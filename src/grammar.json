@@ -2,7 +2,7 @@
   "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/grammar.schema.json",
   "name": "norg",
   "rules": {
-    "source_file": {
+    "document": {
       "type": "REPEAT",
       "content": {
         "type": "SYMBOL",
@@ -25,7 +25,7 @@
           "type": "REPEAT1",
           "content": {
             "type": "SYMBOL",
-            "name": "_heading_prefix"
+            "name": "heading_prefix"
           }
         },
         {
@@ -34,32 +34,7 @@
         },
         {
           "type": "SYMBOL",
-          "name": "_word"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "end_definition"
-        }
-      ]
-    },
-    "title_definition": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "SYMBOL",
-          "name": "_word"
-        },
-        {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "SYMBOL",
-              "name": "_whitespace"
-            },
-            {
-              "type": "BLANK"
-            }
-          ]
+          "name": "_text"
         },
         {
           "type": "CHOICE",
@@ -72,6 +47,31 @@
               "type": "BLANK"
             }
           ]
+        }
+      ]
+    },
+    "paragraph_definition": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "REPEAT1",
+          "content": {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "_text"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "end_definition"
+              }
+            ]
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "end_definition"
         }
       ]
     },
@@ -105,32 +105,13 @@
         }
       ]
     },
-    "_heading_prefix": {
-      "type": "STRING",
-      "value": "*"
-    },
-    "_word": {
-      "type": "PREC_RIGHT",
-      "value": 1,
-      "content": {
-        "type": "REPEAT1",
-        "content": {
-          "type": "SYMBOL",
-          "name": "_character"
-        }
-      }
-    },
     "_whitespace": {
       "type": "STRING",
       "value": "/p{Zs}+/u"
     },
-    "_character": {
-      "type": "TOKEN",
-      "content": {
-        "type": "PATTERN",
-        "value": "[\\p{L}\\p{N}]",
-        "flags": "u"
-      }
+    "_text": {
+      "type": "STRING",
+      "value": "/[^\n]/"
     },
     "_new_line": {
       "type": "STRING",
@@ -153,7 +134,12 @@
   ],
   "conflicts": [],
   "precedences": [],
-  "externals": [],
+  "externals": [
+    {
+      "type": "SYMBOL",
+      "name": "heading_prefix"
+    }
+  ],
   "inline": [],
   "supertypes": [],
   "reserved": {}
