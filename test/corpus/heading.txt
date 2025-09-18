@@ -4,8 +4,7 @@ Heading test
 * Level 1 heading
 -----
 (document
-	(heading_definition
-		(heading_prefix)
-		(end_definition)
+	(heading_marker
+		(heading_definition)
 	)
 )

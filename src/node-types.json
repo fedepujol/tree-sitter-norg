@@ -16,24 +16,15 @@
     }
   },
   {
-    "type": "end_definition",
-    "named": true,
-    "fields": {}
-  },
-  {
     "type": "heading_definition",
     "named": true,
     "fields": {},
     "children": {
-      "multiple": true,
+      "multiple": false,
       "required": true,
       "types": [
         {
-          "type": "end_definition",
-          "named": true
-        },
-        {
-          "type": "heading_prefix",
+          "type": "heading_marker",
           "named": true
         }
       ]
@@ -52,7 +43,7 @@
     "named": false
   },
   {
-    "type": "/[^\n]/",
+    "type": "\r\n",
     "named": false
   },
   {
@@ -60,7 +51,7 @@
     "named": false
   },
   {
-    "type": "heading_prefix",
+    "type": "heading_marker",
     "named": true
   }
 ]

@@ -9,7 +9,7 @@
 module.exports = grammar({
   name: "norg",
 
-  externals: ($) => [$.heading_marker, $.end_marker],
+  externals: ($) => [$.heading_marker],
 
   rules: {
     document: ($) => repeat($._definition),
@@ -19,15 +19,27 @@ module.exports = grammar({
       seq(
         $.heading_marker,
         $._whitespace,
-        $._text,
-        optional($._whitespace),
-        $._newline_or_eof,
-        repeat(choice($.heading_definition, $._text)),
+        // $._title,
+        // optional($._whitespace),
+        optional($._newline_or_eof),
       ),
+
+    // _paragraph: ($) =>
+    //   seq(
+    //     repeat1(
+    //       seq($._word, optional($._whitespace), optional($._newline_or_eof)),
+    //     ),
+    //     $._newline_or_eof,
+    //   ),
+
+    // _title: ($) => repeat1($._word),
+    // _word: ($) =>
+    //   prec.right(seq(repeat1($._character), optional($._whitespace))),
+
+    // _character: (_) => "/[\p{L}\p{N}]/u",
 
     // All whitespace except newline and tabs
     _whitespace: (_) => "/\p{Zs}+/u",
     _newline_or_eof: (_) => choice("\n", "\r", "\r\n", "\0"),
-    _text: (_) => "/[^\n]/",
   },
 });
